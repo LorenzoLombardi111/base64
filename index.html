@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>freebase64.app — Free Base64 Encoder & Decoder</title>
+<meta name="description" content="Encode and decode Base64 strings instantly in your browser. Free, private, no upload required. Supports text, files, Unicode, and URL-safe Base64.">
+<meta property="og:title" content="freebase64.app — Free Base64 Encoder & Decoder">
+<meta property="og:description" content="Encode & Decode Base64 — Free, No Upload">
+<meta property="og:image" content="/og-image.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freebase64.app">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#faf9f6;--surface:#f4f2ee;--border:#e8e4dd;--text:#1a1917;--text-muted:#8a8780;
+--accent:#C49A2A;--accent-hover:#b38a22;--destructive:#c44040;--destructive-bg:rgba(196,64,64,.08);
+--radius-input:6px;--radius-btn:8px;--radius-ta:8px;
+--font-ui:'DM Sans',system-ui,sans-serif;--font-body:'Lora',Georgia,serif;
+}
+.dark{
+--bg:#141412;--surface:#1e1c1a;--border:#2e2b27;--text:#f0ede8;--text-muted:#8a8780;
+--accent:#D4A835;--accent-hover:#c49a2a;--destructive:#e05555;--destructive-bg:rgba(224,85,85,.1);
+}
+html{height:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);height:100%;display:flex;flex-direction:column;transition:background .15s ease,color .15s ease}
+button{cursor:pointer;font-family:var(--font-ui);border:none;outline:none;transition:all .15s ease}
+textarea{font-family:var(--font-ui);resize:none;outline:none;transition:border-color .15s ease,background .15s ease}
+
+/* Header */
+.header{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border);flex-shrink:0}
+.header-brand{font-family:var(--font-ui);font-size:15px;font-weight:600;color:var(--accent);text-decoration:none}
+.theme-toggle{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px}
+.theme-toggle:hover{border-color:var(--accent)}
+
+/* Main */
+.main{flex:1;overflow-y:auto;display:flex;justify-content:center;padding:20px 24px}
+.container{max-width:900px;width:100%;display:flex;flex-direction:column;gap:16px}
+
+/* Mode Toggle */
+.mode-toggle{display:flex;gap:0;background:var(--surface);border-radius:var(--radius-btn);padding:4px;width:fit-content}
+.mode-btn{font-family:var(--font-ui);font-size:13px;font-weight:500;padding:8px 16px;border-radius:var(--radius-btn);background:transparent;color:var(--text-muted)}
+.mode-btn.active{background:var(--accent);color:#fff}
+.mode-btn:hover:not(.active){color:var(--text)}
+
+/* Encoding options */
+.encoding-options{display:flex;gap:8px;flex-wrap:wrap}
+.enc-pill{font-family:var(--font-ui);font-size:12px;padding:4px 12px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted)}
+.enc-pill.active{border-color:var(--accent);color:var(--accent);background:rgba(196,154,42,.08)}
+.enc-pill:hover:not(.active){color:var(--text)}
+
+/* Editor area */
+.editor-area{display:flex;gap:12px;flex:1;min-height:300px}
+.editor-panel{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.editor-label{font-family:var(--font-ui);font-size:12px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.editor-ta{flex:1;min-height:260px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-ta);padding:12px;font-size:14px;font-family:var(--font-ui);color:var(--text);line-height:1.5}
+.editor-ta::placeholder{color:var(--text-muted)}
+.editor-ta:focus{border-color:var(--accent)}
+.editor-ta.error{border-color:var(--destructive)}
+.editor-ta[readonly]{opacity:.85}
+.char-count{font-family:var(--font-ui);font-size:12px;color:var(--text-muted)}
+.error-msg{font-family:var(--font-ui);font-size:12px;color:var(--destructive);display:none}
+.error-msg.visible{display:block}
+
+/* Action buttons (vertical strip) */
+.action-strip{display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;padding:0 4px;flex-shrink:0}
+.action-btn{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:8px 12px;border-radius:var(--radius-btn);white-space:nowrap;min-width:80px;text-align:center}
+.action-btn.primary{background:var(--accent);color:#fff}
+.action-btn.primary:hover{background:var(--accent-hover)}
+.action-btn.secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.action-btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.action-btn.destructive{background:var(--destructive-bg);border:1px solid transparent;color:var(--destructive)}
+.action-btn.destructive:hover{border-color:var(--destructive)}
+
+/* File mode section */
+.file-section{display:flex;flex-direction:column;gap:12px}
+.file-toggle{display:flex;gap:0;background:var(--surface);border-radius:var(--radius-btn);padding:4px;width:fit-content}
+.file-btn{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:6px 14px;border-radius:var(--radius-btn);background:transparent;color:var(--text-muted)}
+.file-btn.active{background:var(--accent);color:#fff}
+.file-btn:hover:not(.active){color:var(--text)}
+.file-mode-content{display:none}
+.file-mode-content.visible{display:flex;flex-direction:column;gap:12px}
+.drop-zone{border:2px dashed var(--border);border-radius:var(--radius-ta);padding:32px;text-align:center;font-family:var(--font-ui);font-size:13px;color:var(--text-muted);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.drop-zone:hover,.drop-zone.dragover{border-color:var(--accent);background:rgba(196,154,42,.04)}
+.file-info{font-family:var(--font-ui);font-size:12px;color:var(--text-muted);display:none;gap:12px;flex-wrap:wrap}
+.file-info.visible{display:flex}
+.file-info span{background:var(--surface);padding:4px 8px;border-radius:4px;border:1px solid var(--border)}
+.data-uri-toggle{display:flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:12px;color:var(--text-muted)}
+.data-uri-toggle input{accent-color:var(--accent)}
+
+/* Warning toast */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-btn);padding:10px 20px;font-family:var(--font-ui);font-size:13px;color:var(--text);box-shadow:0 4px 12px rgba(0,0,0,.1);transition:transform .3s ease;z-index:100}
+.toast.visible{transform:translateX(-50%) translateY(0)}
+.toast.warning{border-color:var(--accent);color:var(--accent)}
+.toast.error{border-color:var(--destructive);color:var(--destructive)}
+
+/* Status bar */
+.status-bar{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-top:1px solid var(--border);font-family:var(--font-ui);font-size:11px;color:var(--text-muted);flex-shrink:0}
+
+/* Badge */
+.badge{position:fixed;bottom:40px;right:16px;font-family:var(--font-ui);font-size:11px;color:var(--text-muted);text-decoration:none;opacity:.6;transition:opacity .15s ease}
+.badge:hover{opacity:1}
+
+/* Mobile */
+@media(max-width:767px){
+  .main{padding:12px 16px}
+  .editor-area{flex-direction:column;min-height:auto}
+  .editor-ta{min-height:160px}
+  .action-strip{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:4px 0}
+  .action-btn{min-width:auto;padding:8px 10px;font-size:11px}
+  .drop-zone{padding:24px 16px}
+  .status-bar{padding:0 16px;font-size:10px}
+  .header{padding:0 16px}
+  .badge{bottom:36px;right:12px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a href="/" class="header-brand">freebase64.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☀</button>
+</header>
+
+<main class="main">
+  <div class="container">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="encode">Encode</button>
+        <button class="mode-btn" data-mode="decode">Decode</button>
+      </div>
+      <div class="encoding-options">
+        <button class="enc-pill active" data-enc="standard">Standard Base64</button>
+        <button class="enc-pill" data-enc="urlsafe">URL-safe Base64</button>
+      </div>
+    </div>
+
+    <div class="editor-area">
+      <div class="editor-panel">
+        <label class="editor-label" id="inputLabel">Input</label>
+        <textarea class="editor-ta" id="inputArea" placeholder="Paste text to encode to Base64..." spellcheck="false"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="char-count" id="inputCount">0 characters</span>
+          <span class="error-msg" id="errorMsg">Invalid Base64 string</span>
+        </div>
+      </div>
+
+      <div class="action-strip">
+        <button class="action-btn primary" id="convertBtn">Encode →</button>
+        <button class="action-btn secondary" id="swapBtn">Swap ↔</button>
+        <button class="action-btn secondary" id="copyBtn">Copy</button>
+        <button class="action-btn destructive" id="clearBtn">Clear</button>
+        <button class="action-btn secondary" id="downloadBtn">Download</button>
+      </div>
+
+      <div class="editor-panel">
+        <label class="editor-label">Output</label>
+        <textarea class="editor-ta" id="outputArea" readonly placeholder="Result will appear here..."></textarea>
+        <span class="char-count" id="outputCount">0 characters</span>
+      </div>
+    </div>
+
+    <div class="file-section">
+      <div class="file-toggle">
+        <button class="file-btn active" data-fmode="text">Text Mode</button>
+        <button class="file-btn" data-fmode="file">File Mode</button>
+      </div>
+      <div class="file-mode-content" id="fileContent">
+        <label class="data-uri-toggle">
+          <input type="checkbox" id="dataUriToggle"> Include data URI prefix
+        </label>
+        <div class="drop-zone" id="dropZone">
+          <span id="dropLabel">Drop a file here or click to select</span>
+          <input type="file" id="fileInput" style="display:none">
+        </div>
+        <div class="file-info" id="fileInfo">
+          <span id="fileName"></span>
+          <span id="fileSize"></span>
+          <span id="fileMime"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="status-bar">
+  <span id="statusLeft">Ready</span>
+  <span>All processing happens in your browser</span>
+</footer>
+
+<a href="https://freesuite.app" target="_blank" rel="noopener" class="badge">by freesuite.app</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // Elements
+  const inputArea = document.getElementById('inputArea');
+  const outputArea = document.getElementById('outputArea');
+  const inputCount = document.getElementById('inputCount');
+  const outputCount = document.getElementById('outputCount');
+  const inputLabel = document.getElementById('inputLabel');
+  const errorMsg = document.getElementById('errorMsg');
+  const convertBtn = document.getElementById('convertBtn');
+  const swapBtn = document.getElementById('swapBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const statusLeft = document.getElementById('statusLeft');
+  const themeToggle = document.getElementById('themeToggle');
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileInfo = document.getElementById('fileInfo');
+  const fileName = document.getElementById('fileName');
+  const fileSize = document.getElementById('fileSize');
+  const fileMime = document.getElementById('fileMime');
+  const dataUriToggle = document.getElementById('dataUriToggle');
+  const fileContent = document.getElementById('fileContent');
+  const dropLabel = document.getElementById('dropLabel');
+  const toastEl = document.getElementById('toast');
+
+  let mode = 'encode';
+  let encoding = 'standard';
+  let fileMode = false;
+  let debounceTimer = null;
+  let currentFile = null;
+
+  // Theme
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark', dark);
+    themeToggle.textContent = dark ? '☾' : '☀';
+    localStorage.setItem('suite_theme', dark ? 'dark' : 'light');
+  }
+  const savedTheme = localStorage.getItem('suite_theme');
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme:dark)').matches)) {
+    applyTheme(true);
+  }
+  themeToggle.addEventListener('click', () => {
+    applyTheme(!document.body.classList.contains('dark'));
+  });
+
+  // Mode toggle
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.mode;
+      updateUI();
+      convert();
+    });
+  });
+
+  // Encoding toggle
+  document.querySelectorAll('.enc-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.enc-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      encoding = pill.dataset.enc;
+      convert();
+    });
+  });
+
+  // File mode toggle
+  document.querySelectorAll('.file-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.file-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      fileMode = btn.dataset.fmode === 'file';
+      fileContent.classList.toggle('visible', fileMode);
+      updateDropZone();
+    });
+  });
+
+  function updateUI() {
+    if (mode === 'encode') {
+      inputArea.placeholder = fileMode ? 'File content will appear here...' : 'Paste text to encode to Base64...';
+      convertBtn.textContent = 'Encode →';
+    } else {
+      inputArea.placeholder = fileMode ? 'Paste Base64 string to decode...' : 'Paste Base64 string to decode...';
+      convertBtn.textContent = '← Decode';
+    }
+    clearError();
+    updateDropZone();
+  }
+
+  function updateDropZone() {
+    if (mode === 'encode') {
+      dropLabel.textContent = 'Drop a file here or click to select';
+      dropZone.style.display = '';
+    } else {
+      dropLabel.textContent = 'Decoded file will be available for download';
+      dropZone.style.display = 'none';
+    }
+  }
+
+  function showToast(msg, type) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast ' + (type || '') + ' visible';
+    setTimeout(() => { toastEl.classList.remove('visible'); }, 3000);
+  }
+
+  function clearError() {
+    inputArea.classList.remove('error');
+    errorMsg.classList.remove('visible');
+  }
+
+  function showError(msg) {
+    inputArea.classList.add('error');
+    errorMsg.textContent = msg;
+    errorMsg.classList.add('visible');
+  }
+
+  function updateCounts() {
+    const ic = inputArea.value.length;
+    const oc = outputArea.value.length;
+    inputCount.textContent = ic + ' character' + (ic !== 1 ? 's' : '');
+    outputCount.textContent = oc + ' character' + (oc !== 1 ? 's' : '');
+
+    if (ic > 0 && oc > 0) {
+      if (mode === 'encode') {
+        statusLeft.textContent = 'Encode: ' + ic + ' chars → ' + oc + ' chars';
+      } else {
+        statusLeft.textContent = 'Decode: ' + ic + ' chars → ' + oc + ' chars';
+      }
+    } else {
+      statusLeft.textContent = 'Ready';
+    }
+  }
+
+  // Encode
+  function encodeText(input) {
+    if (!input) return '';
+    let encoded = btoa(unescape(encodeURIComponent(input)));
+    if (encoding === 'urlsafe') {
+      encoded = encoded.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    return encoded;
+  }
+
+  // Decode
+  function decodeText(input) {
+    if (!input) return '';
+    let base64 = input;
+    if (encoding === 'urlsafe') {
+      base64 = base64.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) base64 += '=';
+    }
+    return decodeURIComponent(escape(atob(base64)));
+  }
+
+  // File encode
+  function encodeFile(file) {
+    if (file.size > 50 * 1024 * 1024) {
+      showToast('File too large (>50MB)', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const bytes = new Uint8Array(e.target.result);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      let encoded = btoa(binary);
+      if (encoding === 'urlsafe') {
+        encoded = encoded.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      if (dataUriToggle.checked) {
+        const mime = file.type || 'application/octet-stream';
+        encoded = 'data:' + mime + ';base64,' + encoded;
+      }
+      outputArea.value = encoded;
+      updateCounts();
+    };
+    reader.readAsArrayBuffer(file);
+
+    currentFile = file;
+    fileName.textContent = file.name;
+    fileSize.textContent = formatSize(file.size);
+    fileMime.textContent = file.type || 'unknown';
+    fileInfo.classList.add('visible');
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  // File decode
+  function decodeFileAndDownload() {
+    try {
+      let input = inputArea.value.trim();
+      if (input.startsWith('data:')) {
+        input = input.split(',')[1] || input;
+      }
+      let base64 = input;
+      if (encoding === 'urlsafe') {
+        base64 = base64.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
+      }
+      const raw = atob(base64);
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      const blob = new Blob([bytes], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'decoded-file';
+      a.click();
+      URL.revokeObjectURL(url);
+      clearError();
+    } catch (e) {
+      showError('Invalid Base64 string — cannot decode file');
+    }
+  }
+
+  function convert() {
+    clearError();
+    const input = inputArea.value;
+
+    if (!input) {
+      outputArea.value = '';
+      updateCounts();
+      return;
+    }
+
+    if (input.length > 5 * 1024 * 1024) {
+      showToast('Large input — may be slow', 'warning');
+    }
+
+    try {
+      if (mode === 'encode') {
+        outputArea.value = encodeText(input);
+      } else {
+        outputArea.value = decodeText(input);
+      }
+    } catch (e) {
+      if (mode === 'decode') {
+        showError('Invalid Base64 string');
+        outputArea.value = '';
+      }
+    }
+    updateCounts();
+  }
+
+  // Input handler with debounce
+  inputArea.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    if (inputArea.value.length > 100000) {
+      debounceTimer = setTimeout(convert, 100);
+    } else {
+      convert();
+    }
+  });
+
+  // Convert button
+  convertBtn.addEventListener('click', convert);
+
+  // Swap
+  swapBtn.addEventListener('click', () => {
+    const tmp = inputArea.value;
+    inputArea.value = outputArea.value;
+    outputArea.value = tmp;
+    convert();
+  });
+
+  // Copy
+  copyBtn.addEventListener('click', () => {
+    if (!outputArea.value) return;
+    navigator.clipboard.writeText(outputArea.value).then(() => {
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = orig; }, 1500);
+    });
+  });
+
+  // Clear
+  clearBtn.addEventListener('click', () => {
+    inputArea.value = '';
+    outputArea.value = '';
+    clearError();
+    updateCounts();
+    fileInfo.classList.remove('visible');
+    currentFile = null;
+  });
+
+  // Download
+  downloadBtn.addEventListener('click', () => {
+    if (fileMode && mode === 'decode') {
+      decodeFileAndDownload();
+      return;
+    }
+    const text = outputArea.value;
+    if (!text) return;
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = mode === 'encode' ? 'encoded.txt' : 'decoded.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // File drop zone
+  dropZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files[0]) encodeFile(e.target.files[0]);
+  });
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+  });
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) encodeFile(e.dataTransfer.files[0]);
+  });
+
+  // Data URI toggle change re-encodes
+  dataUriToggle.addEventListener('change', () => {
+    if (currentFile && fileMode && mode === 'encode') {
+      encodeFile(currentFile);
+    }
+  });
+
+  // Init
+  updateCounts();
+
+  // Register SW
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
