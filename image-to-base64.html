@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convert Image to Base64 — Free Online Tool | freebase64.app</title>
+<meta name="description" content="Convert any image to a Base64 string or data URI instantly in your browser. Free, private, no upload. Supports PNG, JPEG, GIF, SVG, and WebP.">
+<link rel="canonical" href="https://freebase64.app/image-to-base64.html">
+<meta property="og:title" content="Convert Image to Base64 — Free Online Tool">
+<meta property="og:description" content="Convert any image to a Base64 string or data URI instantly in your browser. Free, private, no upload.">
+<meta property="og:image" content="https://freebase64.app/og-image.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freebase64.app/image-to-base64.html">
+<meta property="og:site_name" content="freebase64.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert Image to Base64 — Free Online Tool">
+<meta name="twitter:description" content="Convert any image to a Base64 string or data URI instantly in your browser.">
+<meta name="twitter:image" content="https://freebase64.app/og-image.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Convert Image to Base64 — Free Online Tool",
+      "description": "Learn how to convert images to Base64 strings and data URIs, when to use inline images, and when to avoid them.",
+      "datePublished": "2026-04-03",
+      "dateModified": "2026-04-03",
+      "author": {"@type": "Organization", "name": "freebase64.app", "url": "https://freebase64.app/"},
+      "publisher": {"@type": "Organization", "name": "freebase64.app", "url": "https://freebase64.app/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "freebase64.app",
+      "url": "https://freebase64.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I convert an image to Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Open freebase64.app, switch to File Mode with Encode selected, and drag your image onto the drop zone or click to select it. The Base64 string appears instantly in the Output field. Toggle 'Include data URI prefix' to get a complete data:image/png;base64,... string ready for HTML or CSS."}},
+        {"@type": "Question", "name": "What is a data URI?", "acceptedAnswer": {"@type": "Answer", "text": "A data URI is a URL scheme (data:) that embeds file content directly in a document. For images, it looks like data:image/png;base64,iVBORw0KGgo... — the MIME type tells the browser what kind of file it is, and the Base64 string contains the actual image data. Data URIs eliminate the need for a separate HTTP request to load the image."}},
+        {"@type": "Question", "name": "Should I Base64 encode large images?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no. Base64 increases file size by 33%, and inline images cannot be cached separately by the browser. For images larger than 10–20 KB, serving them as separate files with proper caching headers is more efficient. Base64 is best for small assets like icons, logos, and simple graphics under 10 KB."}},
+        {"@type": "Question", "name": "What image formats work?", "acceptedAnswer": {"@type": "Answer", "text": "Any image format works — PNG, JPEG, GIF, SVG, WebP, AVIF, ICO, BMP, and TIFF. Base64 encoding operates on raw bytes, so the image format does not matter. The data URI prefix will include the correct MIME type detected from the file."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freebase64.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Image to Base64", "item": "https://freebase64.app/image-to-base64.html"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf9f6;--surface:#f4f2ee;--border:#e8e4dd;--text:#1a1917;--text-muted:#8a8780;--accent:#C49A2A;--accent-hover:#b38a22;--font-ui:'DM Sans',system-ui,sans-serif;--font-body:'Lora',Georgia,serif;--radius:8px}
+.dark{--bg:#141412;--surface:#1e1c1a;--border:#2e2b27;--text:#f0ede8;--text-muted:#8a8780;--accent:#D4A835;--accent-hover:#c49a2a}
+html{height:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100%;transition:background .15s ease,color .15s ease}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.header{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border)}
+.header-brand{font-family:var(--font-ui);font-size:15px;font-weight:600;color:var(--accent)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px;cursor:pointer;font-family:var(--font-ui);transition:border-color .15s ease}.theme-toggle:hover{border-color:var(--accent)}
+.breadcrumb{font-family:var(--font-ui);font-size:12px;color:var(--text-muted);margin-bottom:8px}.breadcrumb a{color:var(--text-muted)}.breadcrumb a:hover{color:var(--accent)}
+.page{max-width:760px;margin:0 auto;padding:48px 24px 32px}
+.page-date{font-family:var(--font-ui);font-size:12px;color:var(--text-muted);margin-bottom:24px}
+.page h1{font-family:var(--font-ui);font-size:28px;font-weight:600;line-height:1.3;margin-bottom:16px}
+.page h2{font-family:var(--font-ui);font-size:20px;font-weight:600;margin:32px 0 12px}
+.page p{font-size:15px;line-height:1.7;margin-bottom:16px}
+.page code{background:var(--surface);padding:2px 6px;border-radius:4px;font-size:13px}
+details{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+summary{font-family:var(--font-ui);font-size:14px;font-weight:500;padding:12px 16px;cursor:pointer;color:var(--text);background:var(--surface);list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:'+ ';font-weight:600;color:var(--accent)}
+details[open] summary::before{content:'− '}details[open] summary{border-bottom:1px solid var(--border)}
+details p{padding:12px 16px;margin:0;font-size:14px;line-height:1.7}
+.faq{margin-top:32px}.faq h2{margin-bottom:16px}
+.cta{display:inline-block;font-family:var(--font-ui);font-size:14px;font-weight:500;background:var(--accent);color:#fff;padding:12px 24px;border-radius:var(--radius);margin:24px 0;transition:background .15s ease}.cta:hover{background:var(--accent-hover);text-decoration:none}
+.related{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}.related h2{font-size:16px;margin-bottom:12px}.related ul{list-style:none;display:flex;flex-direction:column;gap:8px}.related li a{font-family:var(--font-ui);font-size:14px}
+.seo-footer{max-width:760px;margin:0 auto;padding:24px 24px 48px;font-family:var(--font-ui);font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.badge{position:fixed;bottom:16px;right:16px;font-family:var(--font-ui);font-size:11px;color:var(--text-muted);text-decoration:none;opacity:.6;transition:opacity .15s ease}.badge:hover{opacity:1}
+@media(max-width:767px){.page{padding:32px 16px 24px}.header{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="/" class="header-brand">freebase64.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☀</button>
+</header>
+
+<article class="page">
+  <nav class="breadcrumb"><a href="/">Home</a> &rsaquo; Image to Base64</nav>
+  <p class="page-date">Updated April 3, 2026</p>
+
+  <h1>Convert Image to Base64 &mdash; Free Online Tool</h1>
+
+  <p>Converting an image to Base64 transforms the raw binary pixels and metadata into a text string that can be embedded directly in HTML, CSS, JavaScript, JSON, or any other text format. This technique is widely used by front-end developers, email designers, and anyone who needs to include small images without requiring a separate file download. freebase64.app performs this conversion entirely in your browser &mdash; your images are never uploaded to any server.</p>
+
+  <h2>Why Convert Images to Base64?</h2>
+
+  <p>The primary benefit is <strong>eliminating HTTP requests</strong>. Every image on a web page normally requires a separate network round-trip to fetch from the server. For small assets &mdash; favicons, UI icons, loading spinners, simple logos &mdash; the overhead of the HTTP request can exceed the time to transfer the actual data. Embedding these images as Base64 data URIs in your CSS or HTML removes that overhead entirely. The browser reads the image data inline and renders it without any additional network activity.</p>
+
+  <p><strong>HTML emails</strong> are another major use case. Many email clients block external images by default, showing a "click to load images" prompt. Data URI images embedded directly in the HTML body display immediately without being blocked, improving the visual experience for recipients. <strong>Single-file applications</strong> and documentation tools also benefit from Base64 images, keeping everything self-contained in one HTML file.</p>
+
+  <h2>How to Convert with freebase64.app</h2>
+
+  <p>Open <a href="/">freebase64.app</a> and switch to <strong>File Mode</strong> using the toggle below the text areas. Make sure <strong>Encode</strong> is selected. Drag and drop your image onto the drop zone, or click it to open a file picker. The tool reads the image using the browser&rsquo;s FileReader API and displays the Base64 string in the Output field. File information &mdash; name, size, and detected MIME type &mdash; appears below the drop zone.</p>
+
+  <p>Toggle <strong>Include data URI prefix</strong> to get a complete data URI like <code>data:image/png;base64,iVBORw0KGgo...</code> that you can paste directly into an <code>&lt;img src="..."&gt;</code> tag or a CSS <code>background-image: url(...)</code> property. Leave it off if you only need the raw Base64 string, for example when storing the data in a JSON field or database column.</p>
+
+  <h2>The Data URI Format Explained</h2>
+
+  <p>A data URI consists of four parts: the <code>data:</code> scheme, the MIME type (like <code>image/png</code> or <code>image/jpeg</code>), the <code>;base64,</code> indicator, and the Base64-encoded content. The browser parses this string and renders the image exactly as if it had been loaded from a URL. Data URIs work in <code>&lt;img&gt;</code> tags, CSS <code>url()</code> functions, and even as favicon links. They are supported in all modern browsers.</p>
+
+  <h2>When Not to Use Base64 for Images</h2>
+
+  <p>Base64 encoding increases file size by approximately 33%. A 100 KB image becomes roughly 133 KB of text. For images larger than about 10&ndash;20 KB, this trade-off usually is not worth it. Large inline images bloat your HTML or CSS file, prevent the browser from caching the image separately, and increase the initial page payload. For anything beyond small icons and simple graphics, serving the image as a separate file with proper cache headers and a CDN is more efficient. Also note that Base64-encoded images in CSS prevent parallel downloading &mdash; the browser must download and parse the entire stylesheet before it can display any of the images.</p>
+
+  <a href="/" class="cta">Convert an Image Now &rarr;</a>
+
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>How do I convert an image to Base64?</summary>
+      <p>Open freebase64.app, switch to File Mode with Encode selected, and drag your image onto the drop zone or click to select it. The Base64 string appears instantly in the Output field. Toggle "Include data URI prefix" to get a complete <code>data:image/png;base64,...</code> string ready for HTML or CSS. Click Copy to copy the result to your clipboard.</p>
+    </details>
+
+    <details>
+      <summary>What is a data URI?</summary>
+      <p>A data URI is a URL scheme (<code>data:</code>) that embeds file content directly in a document instead of linking to an external file. For images, it looks like <code>data:image/png;base64,iVBORw0KGgo...</code> &mdash; the MIME type tells the browser what kind of file it is, and the Base64 string contains the actual image data. Data URIs eliminate the need for a separate HTTP request to load the image.</p>
+    </details>
+
+    <details>
+      <summary>Should I Base64 encode large images?</summary>
+      <p>Generally no. Base64 increases file size by 33%, and inline images cannot be cached separately by the browser. For images larger than 10&ndash;20 KB, serving them as separate files with proper caching headers is usually more efficient. Base64 is best for small assets like icons, logos, loading spinners, and simple graphics that are used across many pages.</p>
+    </details>
+
+    <details>
+      <summary>What image formats work?</summary>
+      <p>Any image format works &mdash; PNG, JPEG, GIF, SVG, WebP, AVIF, ICO, BMP, and TIFF. Base64 encoding operates on raw bytes, so the image format does not matter. When you enable the data URI prefix, freebase64.app includes the correct MIME type detected from your file, ensuring the browser knows how to render it.</p>
+    </details>
+  </div>
+
+  <div class="related">
+    <h2>Related Tools &amp; Guides</h2>
+    <ul>
+      <li><a href="/base64-to-image.html">Convert Base64 to Image</a></li>
+      <li><a href="/base64-encode.html">Base64 Encode Online</a></li>
+      <li><a href="/base64-decode.html">Base64 Decode Online</a></li>
+      <li><a href="/vs-online-tools.html">freebase64.app vs Other Base64 Tools</a></li>
+    </ul>
+  </div>
+</article>
+
+<footer class="seo-footer">
+  <span>&copy; freebase64.app</span>
+  <div class="more-tools-placeholder"></div>
+</footer>
+
+<a href="https://freesuite.app" target="_blank" rel="noopener" class="badge">by freesuite.app</a>
+
+<script>
+(function(){
+  var t=document.getElementById('themeToggle');
+  function apply(d){document.body.classList.toggle('dark',d);t.textContent=d?'☾':'☀';localStorage.setItem('suite_theme',d?'dark':'light')}
+  var s=localStorage.getItem('suite_theme');
+  if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme:dark)').matches))apply(true);
+  t.addEventListener('click',function(){apply(!document.body.classList.contains('dark'))});
+})();
+</script>
+</body>
+</html>

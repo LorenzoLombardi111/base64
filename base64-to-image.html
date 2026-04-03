@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convert Base64 to Image — Free Decoder | freebase64.app</title>
+<meta name="description" content="Decode a Base64 string back to an image file instantly in your browser. Free, private, no upload. Supports PNG, JPEG, GIF, SVG, WebP and data URIs.">
+<link rel="canonical" href="https://freebase64.app/base64-to-image.html">
+<meta property="og:title" content="Convert Base64 to Image — Free Decoder">
+<meta property="og:description" content="Decode a Base64 string back to an image file instantly in your browser. Free, private, no upload.">
+<meta property="og:image" content="https://freebase64.app/og-image.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freebase64.app/base64-to-image.html">
+<meta property="og:site_name" content="freebase64.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert Base64 to Image — Free Decoder">
+<meta name="twitter:description" content="Decode a Base64 string back to an image file instantly in your browser.">
+<meta name="twitter:image" content="https://freebase64.app/og-image.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Convert Base64 to Image — Free Decoder",
+      "description": "Learn how to decode Base64 strings back to image files, common scenarios, and how freebase64.app handles image decoding.",
+      "datePublished": "2026-04-03",
+      "dateModified": "2026-04-03",
+      "author": {"@type": "Organization", "name": "freebase64.app", "url": "https://freebase64.app/"},
+      "publisher": {"@type": "Organization", "name": "freebase64.app", "url": "https://freebase64.app/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "freebase64.app",
+      "url": "https://freebase64.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I convert Base64 back to an image?", "acceptedAnswer": {"@type": "Answer", "text": "Open freebase64.app, switch to Decode mode and File Mode. Paste the Base64 string (with or without the data URI prefix) into the Input field. Click Download to save the decoded image file. The tool converts the Base64 back to the original binary data entirely in your browser."}},
+        {"@type": "Question", "name": "What format is the output image?", "acceptedAnswer": {"@type": "Answer", "text": "The output is the original image format that was encoded. If a PNG was encoded to Base64, decoding produces a PNG. If a JPEG was encoded, decoding produces a JPEG. The Base64 encoding preserves all original bytes exactly, so the decoded file is identical to the original."}},
+        {"@type": "Question", "name": "Can I preview the image before downloading?", "acceptedAnswer": {"@type": "Answer", "text": "If the Base64 string includes a data URI prefix (data:image/png;base64,...), you can paste it directly into your browser's address bar to preview it. On freebase64.app, you can also paste it into the input in text mode to see the raw decoded data, or use File Mode to download and open it in your image viewer."}},
+        {"@type": "Question", "name": "What if the Base64 string does not have a data URI prefix?", "acceptedAnswer": {"@type": "Answer", "text": "That is fine — freebase64.app handles both raw Base64 strings and full data URIs. If the prefix is missing, the tool decodes the raw Base64 to binary bytes and offers a download. You may need to add the correct file extension after downloading if your OS does not recognize the file type automatically."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freebase64.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Base64 to Image", "item": "https://freebase64.app/base64-to-image.html"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf9f6;--surface:#f4f2ee;--border:#e8e4dd;--text:#1a1917;--text-muted:#8a8780;--accent:#C49A2A;--accent-hover:#b38a22;--font-ui:'DM Sans',system-ui,sans-serif;--font-body:'Lora',Georgia,serif;--radius:8px}
+.dark{--bg:#141412;--surface:#1e1c1a;--border:#2e2b27;--text:#f0ede8;--text-muted:#8a8780;--accent:#D4A835;--accent-hover:#c49a2a}
+html{height:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100%;transition:background .15s ease,color .15s ease}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.header{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border)}
+.header-brand{font-family:var(--font-ui);font-size:15px;font-weight:600;color:var(--accent)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px;cursor:pointer;font-family:var(--font-ui);transition:border-color .15s ease}.theme-toggle:hover{border-color:var(--accent)}
+.breadcrumb{font-family:var(--font-ui);font-size:12px;color:var(--text-muted);margin-bottom:8px}.breadcrumb a{color:var(--text-muted)}.breadcrumb a:hover{color:var(--accent)}
+.page{max-width:760px;margin:0 auto;padding:48px 24px 32px}
+.page-date{font-family:var(--font-ui);font-size:12px;color:var(--text-muted);margin-bottom:24px}
+.page h1{font-family:var(--font-ui);font-size:28px;font-weight:600;line-height:1.3;margin-bottom:16px}
+.page h2{font-family:var(--font-ui);font-size:20px;font-weight:600;margin:32px 0 12px}
+.page p{font-size:15px;line-height:1.7;margin-bottom:16px}
+.page code{background:var(--surface);padding:2px 6px;border-radius:4px;font-size:13px}
+details{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+summary{font-family:var(--font-ui);font-size:14px;font-weight:500;padding:12px 16px;cursor:pointer;color:var(--text);background:var(--surface);list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:'+ ';font-weight:600;color:var(--accent)}
+details[open] summary::before{content:'− '}details[open] summary{border-bottom:1px solid var(--border)}
+details p{padding:12px 16px;margin:0;font-size:14px;line-height:1.7}
+.faq{margin-top:32px}.faq h2{margin-bottom:16px}
+.cta{display:inline-block;font-family:var(--font-ui);font-size:14px;font-weight:500;background:var(--accent);color:#fff;padding:12px 24px;border-radius:var(--radius);margin:24px 0;transition:background .15s ease}.cta:hover{background:var(--accent-hover);text-decoration:none}
+.related{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}.related h2{font-size:16px;margin-bottom:12px}.related ul{list-style:none;display:flex;flex-direction:column;gap:8px}.related li a{font-family:var(--font-ui);font-size:14px}
+.seo-footer{max-width:760px;margin:0 auto;padding:24px 24px 48px;font-family:var(--font-ui);font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.badge{position:fixed;bottom:16px;right:16px;font-family:var(--font-ui);font-size:11px;color:var(--text-muted);text-decoration:none;opacity:.6;transition:opacity .15s ease}.badge:hover{opacity:1}
+@media(max-width:767px){.page{padding:32px 16px 24px}.header{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="/" class="header-brand">freebase64.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☀</button>
+</header>
+
+<article class="page">
+  <nav class="breadcrumb"><a href="/">Home</a> &rsaquo; Base64 to Image</nav>
+  <p class="page-date">Updated April 3, 2026</p>
+
+  <h1>Convert Base64 to Image &mdash; Free Decoder</h1>
+
+  <p>If you have a Base64-encoded image string &mdash; pulled from an API response, extracted from a stylesheet, copied from a database, or received in a data URI &mdash; you need a way to turn it back into an actual image file. freebase64.app decodes Base64 to images entirely in your browser, with no data uploaded to any server. Paste the string, download the file, and you are done.</p>
+
+  <h2>When You Need to Decode Base64 Images</h2>
+
+  <p>Base64-encoded images appear in many places across the modern development stack. <strong>API responses</strong> from services like payment processors, identity verification platforms, and document management systems often return thumbnails, signatures, or scanned documents as Base64 strings inside JSON payloads. <strong>Data URIs</strong> in CSS or HTML embed image data directly in stylesheets and markup &mdash; when you need to extract the original file, you decode the Base64 portion. <strong>Email source code</strong> contains MIME-encoded images that are Base64 strings. <strong>Database records</strong> sometimes store image blobs as Base64 text, especially in document-oriented databases or legacy systems. In all these cases, the workflow is the same: extract the Base64 string and decode it to recover the original image bytes.</p>
+
+  <h2>How to Decode Base64 to an Image with freebase64.app</h2>
+
+  <p>Open <a href="/">freebase64.app</a>, select <strong>Decode</strong> mode, and switch to <strong>File Mode</strong> using the toggle below the text areas. Paste the Base64 string into the Input field. The string can be raw Base64 (just the encoded characters) or a complete data URI including the <code>data:image/png;base64,</code> prefix &mdash; the tool handles both formats. Click <strong>Download</strong> to save the decoded image file to your device. The entire decoding process happens in your browser using JavaScript. Your image data never leaves your machine.</p>
+
+  <h2>Understanding the Output</h2>
+
+  <p>The decoded file is byte-for-byte identical to the original image that was encoded. If someone encoded a PNG, you get a PNG. If they encoded a JPEG, you get a JPEG. Base64 is a lossless encoding scheme &mdash; it preserves every byte exactly. The downloaded file may be named generically (like "decoded-file"), so you may want to rename it with the correct extension (.png, .jpg, .gif, .svg, etc.) based on the MIME type shown in the data URI prefix or the file info displayed on the tool.</p>
+
+  <h2>Working with Data URIs</h2>
+
+  <p>A data URI for an image looks like <code>data:image/jpeg;base64,/9j/4AAQSkZJRg...</code>. The part before the comma tells the browser the MIME type and encoding. The part after the comma is the actual Base64 data. When you paste a full data URI into freebase64.app, the tool automatically strips the prefix and decodes only the Base64 portion. You can also test a data URI by pasting it directly into your browser&rsquo;s address bar &mdash; the browser will render the image inline, which is a quick way to preview before downloading.</p>
+
+  <h2>Common Scenarios and Debugging</h2>
+
+  <p>If the decoded file does not open as an image, verify that the Base64 string is complete and was not truncated during copy-paste. Long Base64 strings can be split across multiple lines in source code or API logs &mdash; make sure you have captured the entire string. If the string uses URL-safe Base64 (with <code>-</code> and <code>_</code> instead of <code>+</code> and <code>/</code>), select the <strong>URL-safe Base64</strong> encoding option before decoding. If you see garbled data, the original content may not have been an image at all &mdash; it could be any binary file type encoded in Base64.</p>
+
+  <a href="/" class="cta">Decode Base64 to Image &rarr;</a>
+
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>How do I convert Base64 back to an image?</summary>
+      <p>Open freebase64.app, switch to Decode mode and File Mode. Paste the Base64 string (with or without the data URI prefix) into the Input field. Click Download to save the decoded image file. The tool converts the Base64 back to the original binary data entirely in your browser &mdash; nothing is uploaded to any server.</p>
+    </details>
+
+    <details>
+      <summary>What format is the output image?</summary>
+      <p>The output is whatever format was originally encoded. If a PNG was encoded to Base64, decoding produces a PNG. If a JPEG was encoded, decoding produces a JPEG. Base64 preserves all original bytes exactly, so the decoded file is identical to the original. You may need to add the correct file extension if your OS does not recognize the file automatically.</p>
+    </details>
+
+    <details>
+      <summary>Can I preview the image before downloading?</summary>
+      <p>If the Base64 string includes a data URI prefix (like <code>data:image/png;base64,...</code>), you can paste it directly into your browser&rsquo;s address bar to preview it instantly. This works in all modern browsers and is a quick way to verify the image before saving it to disk.</p>
+    </details>
+
+    <details>
+      <summary>What if the Base64 string does not have a data URI prefix?</summary>
+      <p>That is fine. freebase64.app handles both raw Base64 strings and full data URIs. Without a prefix, the tool decodes the raw Base64 to binary bytes and offers a generic download. You may need to rename the file with the correct extension (.png, .jpg, etc.) if your operating system does not recognize the type automatically.</p>
+    </details>
+  </div>
+
+  <div class="related">
+    <h2>Related Tools &amp; Guides</h2>
+    <ul>
+      <li><a href="/image-to-base64.html">Convert Image to Base64</a></li>
+      <li><a href="/base64-decode.html">Base64 Decode Online</a></li>
+      <li><a href="/base64-encode.html">Base64 Encode Online</a></li>
+      <li><a href="/vs-online-tools.html">freebase64.app vs Other Base64 Tools</a></li>
+    </ul>
+  </div>
+</article>
+
+<footer class="seo-footer">
+  <span>&copy; freebase64.app</span>
+  <div class="more-tools-placeholder"></div>
+</footer>
+
+<a href="https://freesuite.app" target="_blank" rel="noopener" class="badge">by freesuite.app</a>
+
+<script>
+(function(){
+  var t=document.getElementById('themeToggle');
+  function apply(d){document.body.classList.toggle('dark',d);t.textContent=d?'☾':'☀';localStorage.setItem('suite_theme',d?'dark':'light')}
+  var s=localStorage.getItem('suite_theme');
+  if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme:dark)').matches))apply(true);
+  t.addEventListener('click',function(){apply(!document.body.classList.contains('dark'))});
+})();
+</script>
+</body>
+</html>

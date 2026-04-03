@@ -1,0 +1,155 @@
+# freebase64.app — Full Content
+
+> Free online Base64 encoder and decoder. Converts text, files, and Unicode to Base64 instantly in your browser with no server upload.
+
+## Home (https://freebase64.app/)
+
+freebase64.app is a free Base64 encoder and decoder that runs entirely in your browser. No data is uploaded to any server. It supports standard and URL-safe Base64, handles Unicode and emoji, encodes and decodes files up to 50 MB, and works offline as a Progressive Web App.
+
+Features: encode/decode text, encode/decode files, URL-safe Base64, data URI prefix toggle, instant real-time conversion, dark mode, copy/download output.
+
+### FAQ
+
+Q: Is freebase64.app free?
+A: Yes, completely free with no limits, no accounts, and no ads.
+
+Q: Is my data uploaded to a server?
+A: No. All processing happens in your browser using JavaScript. Your text and files never leave your device.
+
+Q: Does it handle Unicode and emoji?
+A: Yes. It encodes text as UTF-8 before Base64 conversion, correctly handling emoji, accented characters, and CJK text.
+
+Q: Can I encode images to Base64?
+A: Yes. Switch to File Mode, drop or select any image, and it converts to Base64. Optionally include the data URI prefix.
+
+Q: What is the difference between standard and URL-safe Base64?
+A: Standard uses + and / with = padding. URL-safe replaces + with -, / with _, and removes padding. URL-safe is used in URLs, filenames, and JWT tokens.
+
+Q: Does it work offline?
+A: Yes. It's a PWA with a service worker that caches all assets after your first visit.
+
+---
+
+## Base64 Encode Online (https://freebase64.app/base64-encode.html)
+
+Base64 encoding converts any data — text, images, documents, or raw binary — into a string of printable ASCII characters. The Base64 alphabet contains 64 characters: A-Z, a-z, 0-9, +, and /. An equals sign is used for padding. Every three bytes of input become four Base64 characters, increasing size by ~33%.
+
+Why developers use Base64: data URIs in HTML/CSS, JSON/XML APIs, email MIME attachments, JWT tokens, Kubernetes secrets, CI/CD environment variables.
+
+How to encode: Open freebase64.app, select Encode, type or paste text. Output appears instantly. Supports Unicode via UTF-8 encoding. Choose URL-safe or standard. For files, switch to File Mode and drag/drop.
+
+### FAQ
+
+Q: What does Base64 encode do?
+A: Converts binary data or text into printable ASCII characters using a 64-character alphabet.
+
+Q: Why encode to Base64?
+A: To embed images in HTML/CSS, send files through JSON/XML APIs, encode email attachments, store binary in text databases.
+
+Q: Can I encode files?
+A: Yes. Switch to File Mode, drop any file. Supports up to 50 MB with optional data URI prefix.
+
+Q: Is the output larger than the input?
+A: Yes, approximately 33% larger. Three bytes become four Base64 characters.
+
+---
+
+## Base64 Decode Online (https://freebase64.app/base64-decode.html)
+
+Base64 decoding reverses encoding — it converts ASCII Base64 characters back to the original binary data or text. Every four Base64 characters map back to three bytes.
+
+When you need to decode: inspecting API responses, decoding JWT payloads, extracting MIME email attachments, recovering data URI images, auditing Kubernetes secrets.
+
+How to decode: Open freebase64.app, switch to Decode, paste Base64 string. Output appears instantly. Select URL-safe if the string uses - and _ instead of + and /. For files, use File Mode + Download.
+
+### FAQ
+
+Q: How do I decode Base64?
+A: Open freebase64.app, switch to Decode mode, paste the string. Decoded text appears instantly.
+
+Q: Can I decode Base64 images?
+A: Yes. Use File Mode + Decode, paste the string, click Download to save the image file.
+
+Q: What if the Base64 string is invalid?
+A: The tool shows a red border and error message. Check for non-Base64 characters or incorrect padding.
+
+Q: Is decoding safe?
+A: Yes. All processing is client-side. Be cautious with decoded executable files from untrusted sources.
+
+---
+
+## Convert Image to Base64 (https://freebase64.app/image-to-base64.html)
+
+Converting images to Base64 creates text strings embeddable in HTML, CSS, JavaScript, and JSON. Benefits: eliminates HTTP requests for small assets, works in HTML emails where external images are blocked, enables single-file applications.
+
+Data URI format: data:image/png;base64,... — includes MIME type and encoded content. Supported formats: PNG, JPEG, GIF, SVG, WebP, AVIF, ICO, BMP, TIFF.
+
+When NOT to use: images larger than 10-20 KB (33% size increase, no separate caching, blocks parallel downloading in CSS).
+
+### FAQ
+
+Q: How do I convert an image to Base64?
+A: Open freebase64.app, File Mode + Encode, drop your image. Toggle data URI prefix for HTML/CSS use.
+
+Q: What is a data URI?
+A: A URL scheme (data:) that embeds file content directly. Eliminates separate HTTP requests.
+
+Q: Should I Base64 encode large images?
+A: Generally no. Use for icons and small graphics under 10-20 KB.
+
+Q: What image formats work?
+A: Any format — PNG, JPEG, GIF, SVG, WebP, AVIF, ICO, BMP, TIFF.
+
+---
+
+## Convert Base64 to Image (https://freebase64.app/base64-to-image.html)
+
+Decodes Base64 strings back to image files. Common sources: API responses, CSS data URIs, email MIME attachments, database records.
+
+How to decode: Open freebase64.app, Decode mode + File Mode, paste Base64 (with or without data URI prefix), click Download. Output is byte-for-byte identical to the original image.
+
+### FAQ
+
+Q: How do I convert Base64 back to an image?
+A: Decode mode + File Mode on freebase64.app, paste the string, click Download.
+
+Q: What format is the output?
+A: The original format — if PNG was encoded, you get PNG. Base64 preserves all bytes exactly.
+
+Q: Can I preview before downloading?
+A: Paste data URIs in browser address bar for instant preview.
+
+Q: What if there's no data URI prefix?
+A: The tool handles raw Base64 too. You may need to add the correct file extension after downloading.
+
+---
+
+## freebase64.app vs Other Tools (https://freebase64.app/vs-online-tools.html)
+
+Comparison of freebase64.app with other online Base64 tools:
+
+| Feature | freebase64.app | Typical Tools |
+|---------|---------------|---------------|
+| Privacy | 100% client-side | Server-side processing |
+| Ads | None | Banner & interstitial ads |
+| File support | Any file up to 50 MB | Text only or limited |
+| URL-safe Base64 | Built-in toggle | Rarely available |
+| Unicode & emoji | Full UTF-8 | Often breaks on non-ASCII |
+| Offline mode | PWA | Requires internet |
+| Instant conversion | Real-time | Click-to-convert |
+| Dark mode | Yes | Rarely available |
+| Data URI toggle | One click | Manual |
+
+### FAQ
+
+Q: Do other tools upload my data?
+A: Many do — check Network tab in DevTools. freebase64.app makes zero network requests during processing.
+
+Q: Why is freebase64.app better?
+A: Client-side, no ads, file support, URL-safe, Unicode, offline, instant, dark mode.
+
+Q: Is it really free?
+A: Yes. No limits, accounts, premium tiers, or ads. Static page with no server costs.
+
+Q: Does it work offline?
+A: Yes. PWA with service worker caching after first visit.

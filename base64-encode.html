@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 Encode Online — Free Text & File Encoder | freebase64.app</title>
+<meta name="description" content="Encode text and files to Base64 instantly in your browser. Free, private, no upload. Supports Unicode, data URIs, and URL-safe Base64.">
+<link rel="canonical" href="https://freebase64.app/base64-encode.html">
+<meta property="og:title" content="Base64 Encode Online — Free Text & File Encoder">
+<meta property="og:description" content="Encode text and files to Base64 instantly in your browser. Free, private, no upload.">
+<meta property="og:image" content="https://freebase64.app/og-image.svg">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://freebase64.app/base64-encode.html">
+<meta property="og:site_name" content="freebase64.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 Encode Online — Free Text & File Encoder">
+<meta name="twitter:description" content="Encode text and files to Base64 instantly in your browser. Free, private, no upload.">
+<meta name="twitter:image" content="https://freebase64.app/og-image.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Base64 Encode Online — Free Text & File Encoder",
+      "description": "Learn what Base64 encoding is, why it's used, and how to encode text and files to Base64 instantly with freebase64.app.",
+      "datePublished": "2026-04-03",
+      "dateModified": "2026-04-03",
+      "author": {"@type": "Organization", "name": "freebase64.app", "url": "https://freebase64.app/"},
+      "publisher": {"@type": "Organization", "name": "freebase64.app", "url": "https://freebase64.app/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "freebase64.app",
+      "url": "https://freebase64.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What does Base64 encode do?", "acceptedAnswer": {"@type": "Answer", "text": "Base64 encoding converts binary data or text into a string of printable ASCII characters. It takes every three bytes of input and maps them to four characters from a set of 64 (A–Z, a–z, 0–9, +, /). This makes binary data safe to transmit through text-only channels like email, JSON, XML, and URLs."}},
+        {"@type": "Question", "name": "Why encode to Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Base64 encoding is used to embed images directly in HTML or CSS via data URIs, send binary files through JSON or XML APIs, encode email attachments in MIME format, store binary data in text-based databases, and pass binary content through URL parameters safely."}},
+        {"@type": "Question", "name": "Can I encode files to Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On freebase64.app, switch to File Mode, then drag and drop any file or click to select one. The tool reads the file in your browser and converts it to a Base64 string. You can optionally include a data URI prefix for use in HTML and CSS."}},
+        {"@type": "Question", "name": "Is the Base64 output larger than the input?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Base64 encoding increases data size by approximately 33%. Three bytes of input become four Base64 characters. This overhead is the trade-off for making binary data text-safe. For large files, consider whether the size increase is acceptable for your use case."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freebase64.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Base64 Encode", "item": "https://freebase64.app/base64-encode.html"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf9f6;--surface:#f4f2ee;--border:#e8e4dd;--text:#1a1917;--text-muted:#8a8780;--accent:#C49A2A;--accent-hover:#b38a22;--font-ui:'DM Sans',system-ui,sans-serif;--font-body:'Lora',Georgia,serif;--radius:8px}
+.dark{--bg:#141412;--surface:#1e1c1a;--border:#2e2b27;--text:#f0ede8;--text-muted:#8a8780;--accent:#D4A835;--accent-hover:#c49a2a}
+html{height:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100%;transition:background .15s ease,color .15s ease}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.header{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border)}
+.header-brand{font-family:var(--font-ui);font-size:15px;font-weight:600;color:var(--accent)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:16px;cursor:pointer;font-family:var(--font-ui);transition:border-color .15s ease}
+.theme-toggle:hover{border-color:var(--accent)}
+.breadcrumb{font-family:var(--font-ui);font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.breadcrumb a{color:var(--text-muted)}
+.breadcrumb a:hover{color:var(--accent)}
+.page{max-width:760px;margin:0 auto;padding:48px 24px 32px}
+.page-date{font-family:var(--font-ui);font-size:12px;color:var(--text-muted);margin-bottom:24px}
+.page h1{font-family:var(--font-ui);font-size:28px;font-weight:600;line-height:1.3;margin-bottom:16px}
+.page h2{font-family:var(--font-ui);font-size:20px;font-weight:600;margin:32px 0 12px}
+.page p{font-size:15px;line-height:1.7;margin-bottom:16px}
+.page code{background:var(--surface);padding:2px 6px;border-radius:4px;font-size:13px}
+details{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+summary{font-family:var(--font-ui);font-size:14px;font-weight:500;padding:12px 16px;cursor:pointer;color:var(--text);background:var(--surface);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+ ';font-weight:600;color:var(--accent)}
+details[open] summary::before{content:'− '}
+details[open] summary{border-bottom:1px solid var(--border)}
+details p{padding:12px 16px;margin:0;font-size:14px;line-height:1.7}
+.faq{margin-top:32px}
+.faq h2{margin-bottom:16px}
+.cta{display:inline-block;font-family:var(--font-ui);font-size:14px;font-weight:500;background:var(--accent);color:#fff;padding:12px 24px;border-radius:var(--radius);margin:24px 0;transition:background .15s ease}
+.cta:hover{background:var(--accent-hover);text-decoration:none}
+.related{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}
+.related h2{font-size:16px;margin-bottom:12px}
+.related ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.related li a{font-family:var(--font-ui);font-size:14px}
+.seo-footer{max-width:760px;margin:0 auto;padding:24px 24px 48px;font-family:var(--font-ui);font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.badge{position:fixed;bottom:16px;right:16px;font-family:var(--font-ui);font-size:11px;color:var(--text-muted);text-decoration:none;opacity:.6;transition:opacity .15s ease}
+.badge:hover{opacity:1}
+@media(max-width:767px){.page{padding:32px 16px 24px}.header{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="/" class="header-brand">freebase64.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☀</button>
+</header>
+
+<article class="page">
+  <nav class="breadcrumb"><a href="/">Home</a> &rsaquo; Base64 Encode</nav>
+  <p class="page-date">Updated April 3, 2026</p>
+
+  <h1>Base64 Encode Online &mdash; Free Text &amp; File Encoder</h1>
+
+  <p>Base64 encoding converts any data &mdash; plain text, images, documents, or raw binary &mdash; into a string of printable ASCII characters. It is one of the most fundamental encoding schemes on the web, used every time binary data needs to travel through a text-only channel. If you have ever embedded a small icon directly in a CSS stylesheet, sent a file as a JSON payload, or looked at the source of an HTML email, you have seen Base64 in action.</p>
+
+  <h2>What Is Base64 Encoding and How Does It Work?</h2>
+
+  <p>The Base64 alphabet contains 64 characters: the uppercase letters A through Z, the lowercase letters a through z, the digits 0 through 9, and two symbols &mdash; <code>+</code> and <code>/</code>. An equals sign <code>=</code> is used for padding. During encoding, every three bytes of input (24 bits) are split into four groups of six bits. Each six-bit group maps to one character from the alphabet. When the input length is not a multiple of three bytes, one or two padding characters are appended to make the output length a multiple of four. This process is deterministic and fully reversible &mdash; the same input always produces the same output, and the output can always be decoded back to the original bytes.</p>
+
+  <h2>Why Developers Use Base64 Encoding</h2>
+
+  <p>Base64 appears across many layers of modern web development. <strong>Data URIs</strong> let you embed images, fonts, and other assets directly in HTML or CSS files using the <code>data:</code> scheme, eliminating extra HTTP requests and simplifying deployment of small assets. <strong>JSON and XML APIs</strong> cannot carry raw binary, so file uploads, thumbnails, and cryptographic signatures are often Base64-encoded before being placed in a string field. <strong>Email</strong> relies on Base64 through the MIME standard to attach images, PDFs, and other non-text files to messages. <strong>JWT tokens</strong> encode their header and payload as URL-safe Base64, making them compact enough to pass in HTTP headers and query strings.</p>
+
+  <p>The trade-off is size: Base64 output is roughly 33% larger than the input. Three bytes become four characters. For small assets like icons and logos this is negligible, but for large files the overhead matters &mdash; a 1 MB image becomes about 1.33 MB of text.</p>
+
+  <h2>How to Encode Text to Base64 with freebase64.app</h2>
+
+  <p>Open <a href="/">freebase64.app</a> and make sure the <strong>Encode</strong> tab is selected. Type or paste your text into the Input field on the left. The Base64-encoded result appears instantly in the Output field as you type &mdash; there is no need to click a button, though one is provided for users who prefer it. The tool handles Unicode correctly, including emoji, accented characters, and CJK text, by encoding UTF-8 bytes before applying Base64. Select <strong>URL-safe Base64</strong> if you need output safe for URLs, filenames, or JWT tokens. Click <strong>Copy</strong> to copy the result, or <strong>Download</strong> to save it as a text file.</p>
+
+  <h2>Encoding Files to Base64</h2>
+
+  <p>Switch to <strong>File Mode</strong> below the text areas. Drag and drop any file onto the drop zone, or click to open a file picker. The file is read entirely in your browser using the FileReader API &mdash; nothing is uploaded to any server. The resulting Base64 string appears in the Output field. Toggle <strong>Include data URI prefix</strong> to get a complete <code>data:image/png;base64,...</code> string ready to paste into your code. File info (name, size, MIME type) is displayed below the drop zone. Files up to 50 MB are supported.</p>
+
+  <h2>Common Use Cases</h2>
+
+  <p>Embedding small images (favicons, logos, simple icons) directly in CSS or HTML eliminates a network round-trip per asset and works well for files under 10 KB. Encoding binary API payloads in Base64 lets you send files through JSON without switching to multipart form data. Encoding configuration files or certificates in Base64 is standard practice in Kubernetes secrets and CI/CD environment variables. Data URIs also simplify HTML emails, where external image references are often blocked by email clients.</p>
+
+  <a href="/" class="cta">Open Base64 Encoder &rarr;</a>
+
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>What does Base64 encode do?</summary>
+      <p>Base64 encoding converts binary data or text into a string of printable ASCII characters. It takes every three bytes of input and maps them to four characters from a 64-character alphabet (A&ndash;Z, a&ndash;z, 0&ndash;9, +, /). This makes the data safe to transmit through text-only protocols like email, JSON, XML, and URL parameters.</p>
+    </details>
+
+    <details>
+      <summary>Why encode to Base64?</summary>
+      <p>Base64 encoding is used to embed images in HTML/CSS via data URIs, send binary files through JSON or XML APIs, encode email attachments in MIME format, store binary data in text-based configuration files (like Kubernetes secrets), and pass binary content through URL parameters. Any time binary data must travel through a text channel, Base64 is the standard solution.</p>
+    </details>
+
+    <details>
+      <summary>Can I encode files to Base64?</summary>
+      <p>Yes. On freebase64.app, switch to File Mode, then drag and drop any file or click to select one. The tool reads the file entirely in your browser and converts it to a Base64 string. You can optionally include a data URI prefix (<code>data:image/png;base64,...</code>) for direct use in HTML and CSS. Files up to 50 MB are supported.</p>
+    </details>
+
+    <details>
+      <summary>Is the Base64 output larger than the input?</summary>
+      <p>Yes. Base64 encoding increases data size by approximately 33%. Three bytes of input become four Base64 characters (plus possible padding). This overhead is the trade-off for making binary data safe for text channels. For small assets the increase is negligible, but for large files you should consider whether the size penalty is acceptable.</p>
+    </details>
+  </div>
+
+  <div class="related">
+    <h2>Related Tools &amp; Guides</h2>
+    <ul>
+      <li><a href="/base64-decode.html">Base64 Decode Online</a></li>
+      <li><a href="/image-to-base64.html">Convert Image to Base64</a></li>
+      <li><a href="/base64-to-image.html">Convert Base64 to Image</a></li>
+      <li><a href="/vs-online-tools.html">freebase64.app vs Other Base64 Tools</a></li>
+    </ul>
+  </div>
+</article>
+
+<footer class="seo-footer">
+  <span>&copy; freebase64.app</span>
+  <div class="more-tools-placeholder"></div>
+</footer>
+
+<a href="https://freesuite.app" target="_blank" rel="noopener" class="badge">by freesuite.app</a>
+
+<script>
+(function(){
+  var t=document.getElementById('themeToggle');
+  function apply(d){document.body.classList.toggle('dark',d);t.textContent=d?'☾':'☀';localStorage.setItem('suite_theme',d?'dark':'light')}
+  var s=localStorage.getItem('suite_theme');
+  if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme:dark)').matches))apply(true);
+  t.addEventListener('click',function(){apply(!document.body.classList.contains('dark'))});
+})();
+</script>
+</body>
+</html>

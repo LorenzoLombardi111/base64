@@ -24,3 +24,12 @@ https://freebase64.app/
 ## Pages
 
 - https://freebase64.app/ — Base64 encoder and decoder tool
+- https://freebase64.app/base64-encode.html — Base64 Encode Online guide
+- https://freebase64.app/base64-decode.html — Base64 Decode Online guide
+- https://freebase64.app/image-to-base64.html — Convert Image to Base64 guide
+- https://freebase64.app/base64-to-image.html — Convert Base64 to Image guide
+- https://freebase64.app/vs-online-tools.html — Comparison with other Base64 tools
+
+## Optional
+
+For full content of all pages, see: https://freebase64.app/llms-full.txt
