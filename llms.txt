@@ -1,0 +1,26 @@
+# freebase64.app
+
+> Free online Base64 encoder and decoder. Converts text, files, and Unicode to Base64 instantly in your browser with no server upload.
+
+## About
+
+freebase64.app is a free, client-side Base64 encoding and decoding tool. All processing happens in the browser using JavaScript — no data is sent to any server. It supports standard Base64 and URL-safe Base64, handles Unicode and emoji correctly, and can encode files (images, documents, binaries) up to 50 MB.
+
+## Features
+
+- Encode text to Base64 (standard or URL-safe)
+- Decode Base64 to text
+- Encode files to Base64 with optional data URI prefix
+- Decode Base64 to downloadable files
+- Full Unicode and emoji support
+- Dark mode
+- Works offline (Progressive Web App)
+- No ads, no accounts, no tracking
+
+## URL
+
+https://freebase64.app/
+
+## Pages
+
+- https://freebase64.app/ — Base64 encoder and decoder tool

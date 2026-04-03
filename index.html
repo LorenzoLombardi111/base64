@@ -3,15 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>freebase64.app — Free Base64 Encoder & Decoder</title>
-<meta name="description" content="Encode and decode Base64 strings instantly in your browser. Free, private, no upload required. Supports text, files, Unicode, and URL-safe Base64.">
-<meta property="og:title" content="freebase64.app — Free Base64 Encoder & Decoder">
-<meta property="og:description" content="Encode & Decode Base64 — Free, No Upload">
-<meta property="og:image" content="/og-image.svg">
+<title>Free Base64 Encoder & Decoder Online | freebase64.app</title>
+<meta name="description" content="Encode and decode Base64 instantly in your browser. Free, private, no server upload. Supports Unicode, files, and URL-safe Base64.">
+<link rel="canonical" href="https://freebase64.app/">
+<meta property="og:title" content="Free Base64 Encoder & Decoder Online | freebase64.app">
+<meta property="og:description" content="Encode and decode Base64 instantly in your browser. Free, private, no server upload. Supports Unicode, files, and URL-safe Base64.">
+<meta property="og:image" content="https://freebase64.app/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://freebase64.app">
+<meta property="og:url" content="https://freebase64.app/">
+<meta property="og:site_name" content="freebase64.app">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Base64 Encoder & Decoder Online | freebase64.app">
+<meta name="twitter:description" content="Encode and decode Base64 instantly in your browser. Free, private, no server upload.">
+<meta name="twitter:image" content="https://freebase64.app/og-image.svg">
 <link rel="manifest" href="/manifest.json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "freebase64.app",
+      "url": "https://freebase64.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free online Base64 encoder and decoder. Converts text, files, and Unicode to Base64 instantly in your browser with no server upload.",
+      "browserRequirements": "Requires a modern web browser with JavaScript enabled"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is freebase64.app free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, freebase64.app is completely free to use with no limits, no accounts, and no ads. All Base64 encoding and decoding happens directly in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All processing happens entirely in your browser using JavaScript. Your text and files never leave your device. There is no server-side component — freebase64.app is a static web application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it handle Unicode and emoji?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. freebase64.app correctly encodes and decodes Unicode text including emoji, accented characters, CJK characters, and other multi-byte sequences using UTF-8 encoding before Base64 conversion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I encode images to Base64?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switch to File Mode, drop or select any image file, and it will be converted to a Base64 string. You can optionally include the data URI prefix (data:image/png;base64,...) for direct use in HTML or CSS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between standard and URL-safe Base64?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard Base64 uses + and / characters with = padding. URL-safe Base64 replaces + with -, / with _, and removes trailing = padding. URL-safe Base64 is used in URLs, filenames, and JWT tokens where standard Base64 characters would need percent-encoding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. freebase64.app is a Progressive Web App with a service worker that caches all assets. After your first visit, you can use it without an internet connection."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://freebase64.app/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
@@ -28,7 +120,8 @@
 --accent:#D4A835;--accent-hover:#c49a2a;--destructive:#e05555;--destructive-bg:rgba(224,85,85,.1);
 }
 html{height:100%}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);height:100%;display:flex;flex-direction:column;transition:background .15s ease,color .15s ease}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100%;display:flex;flex-direction:column;transition:background .15s ease,color .15s ease}
+.app-wrap{height:100vh;display:flex;flex-direction:column}
 button{cursor:pointer;font-family:var(--font-ui);border:none;outline:none;transition:all .15s ease}
 textarea{font-family:var(--font-ui);resize:none;outline:none;transition:border-color .15s ease,background .15s ease}
 
@@ -106,6 +199,22 @@ textarea{font-family:var(--font-ui);resize:none;outline:none;transition:border-c
 .badge{position:fixed;bottom:40px;right:16px;font-family:var(--font-ui);font-size:11px;color:var(--text-muted);text-decoration:none;opacity:.6;transition:opacity .15s ease}
 .badge:hover{opacity:1}
 
+/* SEO content */
+.seo-content{max-width:760px;margin:0 auto;padding:48px 24px 32px;font-family:var(--font-body);line-height:1.7;color:var(--text)}
+.seo-content h1{font-family:var(--font-ui);font-size:28px;font-weight:600;color:var(--text);margin-bottom:32px;line-height:1.3}
+.seo-content h2{font-family:var(--font-ui);font-size:20px;font-weight:600;color:var(--text);margin:32px 0 12px}
+.seo-content p{font-size:15px;margin-bottom:16px;color:var(--text)}
+.seo-content details{border:1px solid var(--border);border-radius:var(--radius-btn);margin-bottom:8px;overflow:hidden}
+.seo-content summary{font-family:var(--font-ui);font-size:14px;font-weight:500;padding:12px 16px;cursor:pointer;color:var(--text);background:var(--surface);list-style:none}
+.seo-content summary::-webkit-details-marker{display:none}
+.seo-content summary::before{content:'+ ';font-weight:600;color:var(--accent)}
+.seo-content details[open] summary::before{content:'− '}
+.seo-content details[open] summary{border-bottom:1px solid var(--border)}
+.seo-content details p{padding:12px 16px;margin:0;font-size:14px}
+.seo-content .faq-section{margin-top:32px}
+.seo-content .faq-section h2{margin-bottom:16px}
+.seo-footer{max-width:760px;margin:0 auto;padding:24px 24px 48px;font-family:var(--font-ui);font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
 /* Mobile */
 @media(max-width:767px){
   .main{padding:12px 16px}
@@ -122,6 +231,7 @@ textarea{font-family:var(--font-ui);resize:none;outline:none;transition:border-c
 </head>
 <body>
 
+<div class="app-wrap">
 <header class="header">
   <a href="/" class="header-brand">freebase64.app</a>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☀</button>
@@ -196,6 +306,65 @@ textarea{font-family:var(--font-ui);resize:none;outline:none;transition:border-c
 <a href="https://freesuite.app" target="_blank" rel="noopener" class="badge">by freesuite.app</a>
 
 <div class="toast" id="toast"></div>
+</div><!-- /.app-wrap -->
+
+<div class="seo-content">
+  <h1>Free Base64 Encoder &amp; Decoder Online &mdash; No Upload</h1>
+
+  <h2>What is Base64 encoding?</h2>
+  <p>Base64 is a binary-to-text encoding scheme that represents binary data as a string of printable ASCII characters. It works by taking groups of three bytes (24 bits) and splitting them into four 6-bit values, each mapped to one of 64 characters: A&ndash;Z, a&ndash;z, 0&ndash;9, +, and /. The = character pads the output when the input length is not a multiple of three. Base64 is widely used in email attachments (MIME), data URIs in HTML and CSS, JSON Web Tokens (JWT), and anywhere binary data must pass through text-only channels. It increases data size by roughly 33%, which is the trade-off for universal text compatibility.</p>
+
+  <h2>How do I encode text to Base64?</h2>
+  <p>To encode text to Base64 on freebase64.app, make sure "Encode" mode is selected at the top and type or paste your text into the Input field on the left. The Base64-encoded output appears instantly in the Output field on the right as you type &mdash; no button click is required. The tool correctly handles Unicode characters including emoji, accented letters, and CJK characters by first encoding the text as UTF-8 before applying Base64 conversion. You can choose between standard Base64 and URL-safe Base64 using the pills above the text areas. Copy the result with one click or download it as a .txt file.</p>
+
+  <h2>How do I decode Base64 to text?</h2>
+  <p>Switch to "Decode" mode using the toggle at the top of the page, then paste your Base64 string into the Input field. The decoded plain text appears instantly in the Output field. If your input contains invalid Base64 characters, the input field will show a red border with an error message so you can fix the string. freebase64.app automatically detects whether you are pasting standard or URL-safe Base64 based on your selected encoding option. For URL-safe strings that use - and _ instead of + and /, select the "URL-safe Base64" pill before decoding. All decoding runs entirely in your browser &mdash; nothing is sent to any server.</p>
+
+  <h2>Can I encode files to Base64?</h2>
+  <p>Yes. Click the "File Mode" toggle below the text areas to switch from text input to file input. In File Mode with Encode selected, you can drag and drop any file onto the drop zone or click to select a file from your device. The tool reads the file using the browser&rsquo;s FileReader API and converts the raw bytes to a Base64 string displayed in the Output field. You can toggle "Include data URI prefix" to get a complete data URI (like <code>data:image/png;base64,...</code>) ready to paste into HTML or CSS. File info including name, size, and MIME type is shown below the drop zone. Files up to 50 MB are supported.</p>
+
+  <h2>What is URL-safe Base64?</h2>
+  <p>URL-safe Base64 is a variant of standard Base64 designed for use in URLs, filenames, and other contexts where the + and / characters would cause problems. It replaces + with - (hyphen) and / with _ (underscore), and removes the trailing = padding characters. This avoids the need for percent-encoding when embedding Base64 data in query strings or path segments. URL-safe Base64 is commonly used in JSON Web Tokens (JWT), OAuth tokens, and API parameters. On freebase64.app, select the "URL-safe Base64" pill to encode or decode using this variant. The conversion is fully reversible &mdash; the tool re-adds padding automatically when decoding.</p>
+
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Is freebase64.app free?</summary>
+      <p>Yes, freebase64.app is completely free to use with no limits, no accounts, and no ads. All Base64 encoding and decoding happens directly in your browser.</p>
+    </details>
+
+    <details>
+      <summary>Is my data uploaded to a server?</summary>
+      <p>No. All processing happens entirely in your browser using JavaScript. Your text and files never leave your device. There is no server-side component &mdash; freebase64.app is a static web application.</p>
+    </details>
+
+    <details>
+      <summary>Does it handle Unicode and emoji?</summary>
+      <p>Yes. freebase64.app correctly encodes and decodes Unicode text including emoji, accented characters, CJK characters, and other multi-byte sequences. It encodes text as UTF-8 before applying Base64 conversion, and reverses the process when decoding.</p>
+    </details>
+
+    <details>
+      <summary>Can I encode images to Base64?</summary>
+      <p>Yes. Switch to File Mode, drop or select any image file (PNG, JPEG, GIF, SVG, WebP, etc.), and it will be converted to a Base64 string. You can optionally include the data URI prefix (<code>data:image/png;base64,...</code>) for direct use in HTML or CSS.</p>
+    </details>
+
+    <details>
+      <summary>What is the difference between standard and URL-safe Base64?</summary>
+      <p>Standard Base64 uses + and / characters with = padding. URL-safe Base64 replaces + with -, / with _, and removes trailing = padding. URL-safe Base64 is used in URLs, filenames, and JWT tokens where standard Base64 characters would need percent-encoding.</p>
+    </details>
+
+    <details>
+      <summary>Does it work offline?</summary>
+      <p>Yes. freebase64.app is a Progressive Web App with a service worker that caches all assets. After your first visit, you can use it without an internet connection. You can also install it to your home screen on mobile devices.</p>
+    </details>
+  </div>
+</div>
+
+<footer class="seo-footer">
+  <span>&copy; freebase64.app</span>
+  <div class="more-tools-placeholder"></div>
+</footer>
 
 <script>
 (function(){
